@@ -57,6 +57,9 @@ export default function ParametrosTransicaoPage() {
   const [historicoDe, setHistoricoDe] = useState<EmpresaTransicao | null>(null);
 
   const dias = diasAteCorte(tributo.dataCorte);
+  const prazoVencido = dias <= 0;
+  // Prazo vencido só é erro enquanto houver empresa pendente (ainda com cálculo ou retenção habilitados).
+  const temPendentes = empresas.some((e) => tributo.pendente(e.parametros));
 
   const filtered = useMemo(
     () =>
@@ -198,23 +201,24 @@ export default function ParametrosTransicaoPage() {
             <span className="text-xs font-normal text-muted-foreground">(somente leitura)</span>
           </div>
 
-          {/* Prazo: alerta enquanto faltam dias (fundo âmbar a partir de 30); erro quando zera */}
+          {/* Prazo. Sem pendentes: estado neutro (✓), antes e depois da data de corte.
+              Com pendentes: alerta (⚠, fundo âmbar a partir de 30 dias) e, vencido, erro (vermelho). */}
           <span
             className={cn(
               "flex items-center gap-1.5 rounded-md px-2 py-1 text-xs",
-              dias > 30 && "text-muted-foreground",
-              dias <= 30 && dias > 0 && "bg-warning/15 text-foreground",
-              dias <= 0 && "bg-destructive/10 text-destructive font-medium"
+              !temPendentes && "text-muted-foreground",
+              temPendentes && !prazoVencido && dias > 30 && "text-muted-foreground",
+              temPendentes && !prazoVencido && dias <= 30 && "bg-warning/15 text-foreground",
+              temPendentes && prazoVencido && "bg-destructive/10 text-destructive font-medium"
             )}
           >
-            {dias > 0 ? (
-              <AlertTriangle className="h-3.5 w-3.5 text-warning" />
-            ) : (
-              <XCircle className="h-3.5 w-3.5" />
-            )}
-            {dias > 0
-              ? `Faltam ${dias} ${dias === 1 ? "dia" : "dias"} para a data de corte`
-              : "A data de corte já passou"}
+            {!temPendentes && <CheckCircle2 className="h-3.5 w-3.5 text-success" />}
+            {temPendentes && !prazoVencido && <AlertTriangle className="h-3.5 w-3.5 text-warning" />}
+            {temPendentes && prazoVencido && <XCircle className="h-3.5 w-3.5" />}
+            {prazoVencido
+              ? "A data de corte já passou"
+              : `Faltam ${dias} ${dias === 1 ? "dia" : "dias"} para a data de corte`}
+            {!temPendentes && " · sem empresas pendentes"}
           </span>
         </div>
         <div className="mt-1.5 space-y-1 text-[13px] text-muted-foreground">
