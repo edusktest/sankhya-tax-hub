@@ -22,6 +22,7 @@ export enum ERoutes {
    CONFIG_ASSISTENTE_NFE_CREDITO = "/configuracoes/assistente/nfe-credito-ibs-cbs",
    CONFIG_EMPRESAS = "/configuracoes/empresas",
    CONFIG_EMPRESAS_CREDENCIAIS = "/configuracoes/empresas/credenciais",
+   CONFIG_PARAMETROS_TRANSICAO_PIS_COFINS = "/configuracoes/parametros-transicao/pis-cofins",
    CONFIG_ALIQUOTAS_CBS = "/configuracoes/aliquotas/cbs",
    CONFIG_ALIQUOTAS_IBS = "/configuracoes/aliquotas/ibs",
    CONFIG_ALIQUOTAS_IS = "/configuracoes/aliquotas/is",

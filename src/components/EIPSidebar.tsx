@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import {
-  Calculator, FileText, ChevronDown,
+  CalendarClock, Calculator, FileText, ChevronDown,
   SlidersHorizontal, Search, X, Building2,
   Menu, ChevronLeft,
   TrendingUp, TrendingDown, FileStack,
@@ -89,6 +89,14 @@ const menuGroups: { group: string; items: MenuItem[] }[] = [
           { title: "Exceções da Tributação Integral - IBS/CBS",   url: ERoutes.CONFIG_ASSISTENTE_EXCECOES    },
           { title: "NFe débito - IBS/CBS",                        url: ERoutes.CONFIG_ASSISTENTE_NFE_DEBITO  },
           { title: "NFe crédito - IBS/CBS",                       url: ERoutes.CONFIG_ASSISTENTE_NFE_CREDITO },
+        ],
+      },
+      {
+        title: "Parâmetros de transição",
+        url: ERoutes.CONFIG_PARAMETROS_TRANSICAO_PIS_COFINS,
+        icon: CalendarClock,
+        subItems: [
+          { title: "PIS/COFINS", url: ERoutes.CONFIG_PARAMETROS_TRANSICAO_PIS_COFINS },
         ],
       },
     ],

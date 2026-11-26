@@ -25,6 +25,7 @@ import MovimentacoesDespedasMovimento from "./pages/MovimentacoesDespedasMovimen
 import MovimentacoesDocumentosMovimento from "./pages/MovimentacoesDocumentosMovimento";
 import AlertasPendentes from "./pages/AlertasPendentes";
 import Credenciais from "./pages/Credenciais";
+import ParametrosTransicaoPage from "./pages/parametros-transicao/ParametrosTransicaoPage";
 import NotFound from "./pages/NotFound";
 import { ERoutes } from "@/routes/interface";
 
@@ -72,6 +73,7 @@ const App = () => (
             <Route path={ERoutes.CONFIG_ASSISTENTE_NFE_CREDITO} element={<AssistenteNfeCreditoPage />}  />
             <Route path={ERoutes.CONFIG_EMPRESAS} element={<ConfigEmpresasPage />} />
             <Route path={ERoutes.CONFIG_EMPRESAS_CREDENCIAIS} element={<Credenciais />} />
+            <Route path={ERoutes.CONFIG_PARAMETROS_TRANSICAO_PIS_COFINS} element={<ParametrosTransicaoPage />} />
             <Route path={ERoutes.CONFIG_ALIQUOTAS_CBS} element={<PlaceholderPage />} />
             <Route path={ERoutes.CONFIG_ALIQUOTAS_IBS} element={<PlaceholderPage />} />
             <Route path={ERoutes.CONFIG_ALIQUOTAS_IS} element={<PlaceholderPage />} />
